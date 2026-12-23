@@ -10,7 +10,7 @@
 
 | **Team Member**        | **Student ID** | **Team Role**                                  | **Contribution Branches**          |
 |:----------------------:|:--------------:|:-----------------------------------------------|:-----------------------------------|
-| Suridh K.C.            | <11345>         | Team Manager / System Architect / Designer     | `documentation`, `main`            |
+| Suridh K.C.            | 11345        | Team Manager / System Architect / Designer     | `documentation`, `main`            |
 | Suyog Khadka           | <_ID_>         | Client-Side Programmer                         | `client`                           |
 | Supran Bajracharya     | <_ID_>         | Server-Side Programmer                         | `server`                           |
 | Bishesh                | <_ID_>         | Automated Test Engineer                        | `testing`                          |
@@ -55,16 +55,83 @@ Supported ages are 8 to 95. BMI is a screening tool only and is **not** a medica
 2. Start the client and enter a name or ID (1 to 32 letters, digits, `-` or `_`).
 3. To stop the server, stop the running process.
 
-### Documents (in the `docs` folder)
+### Project deliverables and status
 
-| **Document**                                                 | **Owner**          | **Status** |
-|:-------------------------------------------------------------|:-------------------|:-----------|
-| Project Requirements Specification (PRS)                     | Suridh K.C.        | Done       |
-| Communication Protocol and Message Format Specification      | Suridh K.C.        | To do      |
-| System Architecture and Design Document                      | Suridh K.C.        | To do      |
-| UML class and sequence diagrams                              | Suridh K.C.        | To do      |
-| Code quality review reports                                  | Suridh K.C.        | To do      |
-| User Acceptance Test (UAT) plan and results                  | Suridh K.C.        | To do      |
+Status key: **Done**, **In progress**, **To do**. Update this table as work is completed.
+
+#### Suridh K.C. (Team Manager / System Architect / Designer), branch `documentation`
+
+| **Deliverable**                                                     | **Location**        | **Status** |
+|:--------------------------------------------------------------------|:--------------------|:-----------|
+| Project Requirements Specification (PRS)                            | `docs`              | Done       |
+| Communication Protocol and Message Format Specification (final)     | `docs`              | To do      |
+| Git repository, branches and README                                 | repository          | In progress |
+| Meeting notes, decisions and task allocation log                    | `docs`              | To do      |
+| System Architecture and Design Document (with client interface design) | `docs`           | To do      |
+| UML class diagrams (client and server, matching the final code)     | `docs`              | To do      |
+| UML sequence and state diagrams                                     | `docs`              | To do      |
+| Code quality review reports (client, server, tests)                 | `docs`              | To do      |
+| User Acceptance Test (UAT) plan                                     | `docs`              | To do      |
+| UAT results, defects and fixes                                      | `docs`              | To do      |
+| Final PRS coverage check (all 28 features)                          | `docs`              | To do      |
+| Individual presentation slides (about 5 minutes)                    | MyBeckett           | To do      |
+
+#### Suyog Khadka (Client-Side Programmer), branch `client`
+
+| **Deliverable**                                                                              | **Location**                | **Status** |
+|:---------------------------------------------------------------------------------------------|:----------------------------|:-----------|
+| Swing GUI: Calculator, Results and History tabs, colour scale, clear, print, report download | `src/BmiApp/client`         | Done (first version) |
+| Rewrite the connection layer to use the SSD Comms Framework (`Client`, `DataChannel`)        | `src/BmiApp/client`         | To do      |
+| Use the shared `BmiApp.protocol` enums in the same order as the server                       | `src/BmiApp/client`         | To do      |
+| Login first, keep one connection open, handle error text such as `E03: ...`                  | `src/BmiApp/client`         | To do      |
+| History: fetch full details with `GET_RECORD`; show healthy weight as numbers in the user's unit | `src/BmiApp/client`     | To do      |
+| Match port (2048) and user-ID rules (letters, digits, `-`, `_`, 1 to 32 characters)          | `config`, `Validator`       | To do      |
+| Switch off the fake server (`use.fake.server=false`) and test with the real server           | `config.properties`         | To do      |
+| Complete JavaDoc and regular commits (one commit per class)                                  | `client` branch             | To do      |
+| Individual presentation slides (about 5 minutes)                                             | MyBeckett                   | To do      |
+
+#### Supran Bajracharya (Server-Side Programmer), branch `server`
+
+| **Deliverable**                                                                      | **Location**            | **Status** |
+|:-------------------------------------------------------------------------------------|:------------------------|:-----------|
+| Server: login, calculate, history list, get, delete, delete all                      | `src/BmiApp/server`     | Done (first version) |
+| Validation, BMI, ranges, percentiles (CDC data) and Ponderal Index                   | `src/BmiApp/server`     | Done       |
+| File-based history storage per user                                                  | `src/BmiApp/server`     | Done       |
+| Draft protocol document                                                              | `docs`                  | Done (draft) |
+| Fix record IDs so they are never reused after a delete                               | `FileHistoryStore`      | To do      |
+| Skip a corrupt history line instead of failing the whole history (log it)            | `FileHistoryStore`      | To do      |
+| Agree one category rule for children with the Team Manager                           | `BmiCalculator`         | To do      |
+| Complete JavaDoc for all public and package-level methods                            | `src/BmiApp/server`     | To do      |
+| Test mode: allow a different port and a temporary history folder                     | `BmiServer`             | To do      |
+| Keep the protocol document in step with any code change                              | `docs`                  | To do      |
+| Individual presentation slides (about 5 minutes)                                     | MyBeckett               | To do      |
+
+#### Bishesh (Automated Test Engineer), branch `testing`
+
+| **Deliverable**                                                                                   | **Location**        | **Status** |
+|:--------------------------------------------------------------------------------------------------|:--------------------|:-----------|
+| JUnit test class extending `ServerTest`, using a temporary history folder                         | `testing` branch    | To do      |
+| Protocol tests: login required first (E02), invalid user ID (E01), all error codes E01 to E08     | `testing` branch    | To do      |
+| Validation tests: age limits 8 and 95, height and weight limits, unit mismatch (E06)              | `testing` branch    | To do      |
+| Calculation tests: BMI boundaries 18.5, 25.0 and 30.0, US-to-metric conversion, Ponderal Index     | `testing` branch    | To do      |
+| Child tests (ages 8 to 19): percentiles and categories; "Not applicable for adults" for age 20+   | `testing` branch    | To do      |
+| History tests: save, list, get, delete one, delete all, record not found (E07)                    | `testing` branch    | To do      |
+| Privacy test: one user cannot see another user's records                                          | `testing` branch    | To do      |
+| Protocol violation test: send the wrong type and confirm the server carries on                    | `testing` branch    | To do      |
+| Test report with results (passes and failures)                                                    | `docs`              | To do      |
+| Individual presentation slides (about 5 minutes)                                                  | MyBeckett           | To do      |
+
+#### Whole team
+
+| **Task**                                                                              | **Status** |
+|:--------------------------------------------------------------------------------------|:-----------|
+| Agree and approve the final protocol document                                         | To do      |
+| Integration test: real client with real server                                        | To do      |
+| Every member commits regularly to their own branch with clear commit messages         | In progress |
+| Every member fills in the sources table (including any AI or tutorial help)           | To do      |
+| Merge all branches into `main`, and check the final project runs                      | To do      |
+| Prepare for the team presentation (about 20 minutes in total, 5 minutes each)         | To do      |
+| Submit to MyBeckett: zip of own artefacts, Git repository link and slides (week of 11 January 2027) | To do |
 
 ---
 
